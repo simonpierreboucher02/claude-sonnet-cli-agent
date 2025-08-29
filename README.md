@@ -49,7 +49,7 @@ python main.py --agent-id my-agent --export html
 
 | Model | Name | Context Window | Max Output | Special Features |
 |-------|------|---------------|------------|------------------|
-| `claude-3-7-sonnet-20250219` | Claude 3.7 Sonnet | 200K tokens | 128K tokens | Standard model |
+| `claude-3-7-sonnet-20250219` | Claude 3.7 Sonnet | 200K tokens | 64k tokens | Standard model |
 | `claude-sonnet-4-20250514` | Claude Sonnet 4 | 200K tokens | 64K tokens | Enhanced capabilities |
 | `claude-3-7-sonnet-beta-128k` | Claude 3.7 Beta 128k | 200K tokens | 128K tokens | Enhanced output |
 | `claude-sonnet-4-beta-1m` | Claude Sonnet 4 Beta 1M | 1M tokens | 64K tokens | Extended context |
