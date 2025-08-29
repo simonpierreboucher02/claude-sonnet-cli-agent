@@ -1,4 +1,4 @@
-# 🎼 Unified Claude Sonnet Chat Agent  
+# 🎼 Unified Claude Sonnet CLI Agent  
 
 **👨‍💻 Author: Simon-Pierre Boucher**  
 
@@ -9,10 +9,10 @@
 ![License](https://img.shields.io/badge/License-MIT-yellow)  
 ![Version](https://img.shields.io/badge/Version-1.0.0-purple)  
 
-**A professional, production-ready chat interface supporting all Claude models**  
+**A professional, production-ready CLI agent supporting all Claude Sonnet models from Anthropic**  
 *Claude 3.7 Sonnet, Claude Sonnet 4, and beta versions with extended context windows*  
 
-[✨ Features](#-features) • [🚀 Quick Start](#-quick-start) • [🎯 Models](#-supported-models) • [📚 Commands](#-commands-reference) • [📁 File Inclusion](#-file-inclusion) • [🛠️ Configuration](#-configuration) • [📤 Export Formats](#-export-formats) • [🏗️ Architecture](#-architecture) • [🔧 Advanced Usage](#-advanced-usage) • [🔒 Security](#-security-features) • [🎨 CLI](#-cli-features) • [🐛 Troubleshooting](#-troubleshooting) • [📄 License](#-license) • [🤝 Contributing](#-contributing)  
+[✨ Features](#-features) • [⚙️ Installation](#-installation) • [🚀 Quick Start](#-quick-start) • [🎯 Supported Models](#-supported-models) • [📚 Commands](#-commands-reference) • [📁 File Inclusion](#-file-inclusion) • [🛠️ Configuration](#-configuration) • [📤 Export Formats](#-export-formats) • [🏗️ Architecture](#-architecture) • [🔒 Security](#-security-features) • [🐛 Troubleshooting](#-troubleshooting) • [📄 License](#-license) • [🤝 Contributing](#-contributing)  
 
 </div>  
 
@@ -20,33 +20,57 @@
 
 ## ✨ Features  
 
-- 🔹 **All Claude Models**: Claude 3.7 Sonnet, Claude Sonnet 4, betas  
+- 🔹 **All Claude Models**: Claude 3.7 Sonnet, Claude Sonnet 4, and betas  
 - 🔹 **Beta Support**: 128K+ output, 1M context window  
-- 🎨 **Beautiful CLI**: Colors, progress, auto-complete  
+- 🎨 **Beautiful CLI**: Colors, progress indicators, auto-completion  
 - 📁 **File Inclusion**: `{filename}` syntax  
-- 📤 **Export Formats**: JSON, TXT, Markdown, HTML, CSV  
-- ⚙️ **Advanced Config**: Model switching, parameters, env vars  
+- 📤 **Multi-format Export**: JSON, TXT, Markdown, HTML, CSV  
+- ⚙️ **Advanced Config**: Model switching, parameters, environment variable support  
 - 💬 **Persistent History**: Auto backup & restore  
 - 🛠️ **Interactive Commands**: Slash command system  
 - 🏗️ **Modular Architecture**: Error handling & logging  
 
 ---
 
-## 🚀 Quick Start  
+## ⚙️ Installation  
 
-### Installation  
+Clone the repository:  
 ```bash
-git clone <repo>
-cd claudesonnet
+git clone https://github.com/simonpierreboucher02/claude-sonnet-cli-agent.git
+cd claude-sonnet-cli-agent
+```
+
+Install dependencies:  
+```bash
 pip install -r requirements.txt
+```
+
+Set your Anthropic API key (optional, can also be entered interactively):  
+```bash
 export ANTHROPIC_API_KEY=your_api_key_here
 ```  
 
-### Basic Usage  
+---
+
+## 🚀 Quick Start  
+
+### Start interactive chat  
 ```bash
 python main.py --agent-id my-agent
+```  
+
+### List all available agents  
+```bash
 python main.py --list
+```  
+
+### Use a specific model  
+```bash
 python main.py --agent-id my-agent --model claude-sonnet-4-beta-1m
+```  
+
+### Export conversation  
+```bash
 python main.py --agent-id my-agent --export html
 ```  
 
@@ -127,7 +151,7 @@ Use `/config edit` in chat.
 ## 🏗️ Architecture  
 
 ```
-claudesonnet/
+claude-sonnet-cli-agent/
 ├── agent.py
 ├── config.py
 ├── export.py
@@ -138,32 +162,12 @@ claudesonnet/
 
 ---
 
-## 🔧 Advanced Usage  
-
-```bash
-/switch claude-sonnet-4-beta-1m
-python main.py --agent-id batch --export all
-python main.py --agent-id my-agent --temperature 0.3 --max-tokens 2000
-```  
-
----
-
 ## 🔒 Security Features  
 
 - 🔑 API key protection  
 - 🛡️ Privacy mode  
 - ✅ Input validation  
 - 📜 Error handling & logging  
-
----
-
-## 🎨 CLI Features  
-
-- 🎨 Colored output  
-- 🔄 Auto-complete commands  
-- 📖 Command history  
-- ⏳ Progress indicators  
-- 🙌 Graceful Ctrl+C  
 
 ---
 
