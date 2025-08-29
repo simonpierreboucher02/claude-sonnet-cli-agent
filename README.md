@@ -40,6 +40,12 @@ git clone https://github.com/simonpierreboucher02/claude-sonnet-cli-agent.git
 cd claude-sonnet-cli-agent
 ```
 
+Create and activate a virtual environment (recommended):  
+```bash
+python -m venv venv
+source venv/bin/activate
+```
+
 Install dependencies:  
 ```bash
 pip install -r requirements.txt
