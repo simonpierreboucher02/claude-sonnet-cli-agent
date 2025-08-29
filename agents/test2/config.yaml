@@ -1,0 +1,31 @@
+allowed_file_types:
+- text
+- code
+- config
+- data
+- markup
+auto_save: true
+backup_retention_days: 30
+color_output: true
+config_version: '1.0'
+created_at: '2025-08-29T06:30:38.709120'
+default_export_format: html
+frequency_penalty: 0.0
+include_metadata_in_exports: true
+log_api_calls: true
+log_level: INFO
+log_to_file: true
+max_file_size_mb: 2
+max_history_size: 1000
+max_retries: 3
+max_tokens: 64000
+model: claude-sonnet-4-20250514
+presence_penalty: 0.0
+request_timeout: 300
+response_format: text
+retry_delay: 1.0
+stream: true
+system_prompt: You are a helpful AI assistant.
+temperature: 1.0
+top_p: 1.0
+updated_at: '2025-08-29T06:30:38.709130'

@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claude Chat - test2</title>
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #f1f5f9;
+            --text-color: #1e293b;
+            --border-color: #e2e8f0;
+            --user-bg: #3b82f6;
+            --assistant-bg: #10b981;
+            --code-bg: #f8fafc;
+            --success-color: #059669;
+            --warning-color: #d97706;
+            --error-color: #dc2626;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+        }
+
+        .header {
+            background: var(--primary-color);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .header-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+            font-size: 0.95rem;
+        }
+
+        .stats {
+            background: var(--secondary-color);
+            padding: 2rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--border-color);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .messages {
+            padding: 2rem;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .message {
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .message.user {
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .message.user .message-avatar {
+            background: var(--user-bg);
+        }
+
+        .message.assistant .message-avatar {
+            background: var(--assistant-bg);
+        }
+
+        .message-content {
+            flex: 1;
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .message.user .message-content {
+            background: #eff6ff;
+            border-color: var(--user-bg);
+        }
+
+        .message.assistant .message-content {
+            background: #f0fdf4;
+            border-color: var(--assistant-bg);
+        }
+
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .message-role {
+            font-weight: 600;
+            text-transform: capitalize;
+            font-size: 1rem;
+        }
+
+        .message-time {
+            font-size: 0.8rem;
+            color: #64748b;
+            font-family: 'Monaco', 'Menlo', monospace;
+        }
+
+        .message-text {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            line-height: 1.7;
+        }
+
+        .code-block {
+            background: var(--code-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin: 1rem 0;
+            overflow-x: auto;
+            font-family: 'Monaco', 'Menlo', 'Consolas', monospace;
+            font-size: 0.9rem;
+        }
+
+        .footer {
+            background: var(--secondary-color);
+            padding: 1.5rem 2rem;
+            text-align: center;
+            font-size: 0.875rem;
+            color: #64748b;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .metadata-section {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: #f8fafc;
+            border-radius: 0.5rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .metadata-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-color);
+        }
+
+        .metadata-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.75rem;
+            font-size: 0.9rem;
+        }
+
+        .metadata-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+        }
+
+        .metadata-label {
+            font-weight: 500;
+            color: #374151;
+        }
+
+        .metadata-value {
+            color: #6b7280;
+            font-family: 'Monaco', 'Menlo', monospace;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+
+            .header {
+                padding: 1.5rem;
+            }
+
+            .header h1 {
+                font-size: 1.875rem;
+            }
+
+            .header-info {
+                grid-template-columns: 1fr;
+            }
+
+            .messages {
+                padding: 1rem;
+            }
+
+            .message-content {
+                padding: 1rem;
+            }
+        }
+
+        
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <div class="header">
+            <h1>🤖 Claude Chat Agent</h1>
+            <p>Conversation Export</p>
+            <div class="header-info">
+                <div><strong>Agent ID:</strong> test2</div>
+                <div><strong>Model:</strong> claude-sonnet-4-20250514</div>
+                <div><strong>Exported:</strong> 2025-08-29 06:31:23</div>
+                <div><strong>Temperature:</strong> 1.0</div>
+                <div><strong>Max Tokens:</strong> 64000</div>
+            </div>
+        </div>
+        <div class="stats">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-value">2</div>
+                    <div class="stat-label">Total Messages</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">1</div>
+                    <div class="stat-label">User Messages</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">1</div>
+                    <div class="stat-label">Assistant Messages</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">6,751</div>
+                    <div class="stat-label">Total Characters</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">3,375</div>
+                    <div class="stat-label">Avg Message Length</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">0:00:23</div>
+                    <div class="stat-label">Duration</div>
+                </div>
+            </div>
+        </div><div class="messages">
+        <div class="message user">
+            <div class="message-avatar">U</div>
+            <div class="message-content">
+                <div class="message-header">
+                    <span class="message-role">User</span><span class="message-time">2025-08-29 06:30:54</span>
+                </div>
+                <div class="message-text">give me python code for snake game</div>
+            </div>
+        </div>
+        <div class="message assistant">
+            <div class="message-avatar">AI</div>
+            <div class="message-content">
+                <div class="message-header">
+                    <span class="message-role">Assistant</span><span class="message-time">2025-08-29 06:31:18</span>
+                </div>
+                <div class="message-text">Here&#x27;s a complete Python implementation of the Snake game using Pygame:
+
+<div class="code-block">python
+import pygame
+import random
+import sys
+
+# Initialize Pygame
+pygame.init()
+
+# Game constants
+WINDOW_WIDTH = 800
+WINDOW_HEIGHT = 600
+CELL_SIZE = 20
+CELL_NUMBER_X = WINDOW_WIDTH // CELL_SIZE
+CELL_NUMBER_Y = WINDOW_HEIGHT // CELL_SIZE
+
+# Colors
+BLACK = (0, 0, 0)
+GREEN = (0, 255, 0)
+RED = (255, 0, 0)
+WHITE = (255, 255, 255)
+DARK_GREEN = (0, 155, 0)
+
+class Snake:
+    def __init__(self):
+        self.body = [pygame.Vector2(5, 10), pygame.Vector2(4, 10), pygame.Vector2(3, 10)]
+        self.direction = pygame.Vector2(1, 0)
+        self.new_block = False
+        
+    def draw_snake(self, screen):
+        for index, block in enumerate(self.body):
+            x_pos = int(block.x * CELL_SIZE)
+            y_pos = int(block.y * CELL_SIZE)
+            block_rect = pygame.Rect(x_pos, y_pos, CELL_SIZE, CELL_SIZE)
+            
+            if index == 0:  # Head
+                pygame.draw.rect(screen, DARK_GREEN, block_rect)
+            else:  # Body
+                pygame.draw.rect(screen, GREEN, block_rect)
+    
+    def move_snake(self):
+        if self.new_block:
+            body_copy = self.body[:]
+            body_copy.insert(0, body_copy[0] + self.direction)
+            self.body = body_copy[:]
+            self.new_block = False
+        else:
+            body_copy = self.body[:-1]
+            body_copy.insert(0, body_copy[0] + self.direction)
+            self.body = body_copy[:]
+    
+    def add_block(self):
+        self.new_block = True
+    
+    def check_collision(self):
+        # Check wall collision
+        if not 0 &lt;= self.body[0].x &lt; CELL_NUMBER_X or not 0 &lt;= self.body[0].y &lt; CELL_NUMBER_Y:
+            return True
+        
+        # Check self collision
+        for block in self.body[1:]:
+            if block == self.body[0]:
+                return True
+        
+        return False
+
+class Food:
+    def __init__(self):
+        self.randomize()
+    
+    def draw_food(self, screen):
+        food_rect = pygame.Rect(int(self.pos.x * CELL_SIZE), int(self.pos.y * CELL_SIZE), CELL_SIZE, CELL_SIZE)
+        pygame.draw.rect(screen, RED, food_rect)
+    
+    def randomize(self):
+        self.x = random.randint(0, CELL_NUMBER_X - 1)
+        self.y = random.randint(0, CELL_NUMBER_Y - 1)
+        self.pos = pygame.Vector2(self.x, self.y)
+
+class Game:
+    def __init__(self):
+        self.snake = Snake()
+        self.food = Food()
+        self.score = 0
+        
+    def update(self):
+        self.snake.move_snake()
+        self.check_collision()
+        self.check_fail()
+    
+    def draw_elements(self, screen):
+        self.draw_grass(screen)
+        self.food.draw_food(screen)
+        self.snake.draw_snake(screen)
+        self.draw_score(screen)
+    
+    def check_collision(self):
+        if self.food.pos == self.snake.body[0]:
+            self.food.randomize()
+            self.snake.add_block()
+            self.score += 1
+            
+            # Make sure food doesn&#x27;t spawn on snake
+            for block in self.snake.body[1:]:
+                if block == self.food.pos:
+                    self.food.randomize()
+    
+    def check_fail(self):
+        if self.snake.check_collision():
+            self.game_over()
+    
+    def game_over(self):
+        pygame.quit()
+        sys.exit()
+    
+    def draw_grass(self, screen):
+        grass_color = (167, 209, 61)
+        for row in range(CELL_NUMBER_Y):
+            if row % 2 == 0:
+                for col in range(CELL_NUMBER_X):
+                    if col % 2 == 0:
+                        grass_rect = pygame.Rect(col * CELL_SIZE, row * CELL_SIZE, CELL_SIZE, CELL_SIZE)
+                        pygame.draw.rect(screen, grass_color, grass_rect)
+            else:
+                for col in range(CELL_NUMBER_X):
+                    if col % 2 == 1:
+                        grass_rect = pygame.Rect(col * CELL_SIZE, row * CELL_SIZE, CELL_SIZE, CELL_SIZE)
+                        pygame.draw.rect(screen, grass_color, grass_rect)
+    
+    def draw_score(self, screen):
+        score_text = f&quot;Score: {self.score}&quot;
+        font = pygame.font.Font(None, 36)
+        score_surface = font.render(score_text, True, WHITE)
+        score_x = int(WINDOW_WIDTH - 150)
+        score_y = int(20)
+        score_rect = score_surface.get_rect(center=(score_x, score_y))
+        screen.blit(score_surface, score_rect)
+
+def main():
+    # Set up the display
+    screen = pygame.display.set_mode((WINDOW_WIDTH, WINDOW_HEIGHT))
+    pygame.display.set_caption(&#x27;Snake Game&#x27;)
+    clock = pygame.time.Clock()
+    
+    # Create game instance
+    game = Game()
+    
+    # Game timer
+    SCREEN_UPDATE = pygame.USEREVENT
+    pygame.time.set_timer(SCREEN_UPDATE, 150)  # Snake moves every 150ms
+    
+    # Game loop
+    running = True
+    while running:
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                running = False
+            
+            if event.type == SCREEN_UPDATE:
+                game.update()
+            
+            if event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_UP:
+                    if game.snake.direction.y != 1:
+                        game.snake.direction = pygame.Vector2(0, -1)
+                if event.key == pygame.K_DOWN:
+                    if game.snake.direction.y != -1:
+                        game.snake.direction = pygame.Vector2(0, 1)
+                if event.key == pygame.K_RIGHT:
+                    if game.snake.direction.x != -1:
+                        game.snake.direction = pygame.Vector2(1, 0)
+                if event.key == pygame.K_LEFT:
+                    if game.snake.direction.x != 1:
+                        game.snake.direction = pygame.Vector2(-1, 0)
+        
+        # Fill background
+        screen.fill((175, 215, 70))
+        
+        # Draw game elements
+        game.draw_elements(screen)
+        
+        # Update display
+        pygame.display.flip()
+        clock.tick(60)
+    
+    pygame.quit()
+    sys.exit()
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</div>
+
+## How to run:
+
+1. **Install Pygame** (if you don&#x27;t have it):
+<div class="code-block">bash
+pip install pygame
+</div>
+
+2. **Save the code** to a file (e.g., `snake_game.py`)
+
+3. **Run the game**:
+<div class="code-block">bash
+python snake_game.py
+</div>
+
+## Game Controls:
+- **Arrow Keys**: Move the snake (Up, Down, Left, Right)
+- **Close Window**: Quit the game
+
+## Features:
+- Snake grows when eating food
+- Score tracking
+- Collision detection (walls and self)
+- Grass pattern background
+- Smooth movement
+- Prevents snake from moving backwards into itself
+
+The game will close when the snake hits a wall or itself. You can modify the `game_over()` function to show a game over screen instead of closing the game immediately.</div>
+            </div>
+        </div></div>
+        <div class="metadata-section">
+            <div class="metadata-title">Configuration Details</div>
+            <div class="metadata-grid">
+                <div class="metadata-item">
+                    <span class="metadata-label">Model:</span>
+                    <span class="metadata-value">claude-sonnet-4-20250514</span>
+                </div>
+                <div class="metadata-item">
+                    <span class="metadata-label">Temperature:</span>
+                    <span class="metadata-value">1.0</span>
+                </div>
+                <div class="metadata-item">
+                    <span class="metadata-label">Max Tokens:</span>
+                    <span class="metadata-value">64000</span>
+                </div>
+                <div class="metadata-item">
+                    <span class="metadata-label">Max History Size:</span>
+                    <span class="metadata-value">1000</span>
+                </div>
+                <div class="metadata-item">
+                    <span class="metadata-label">Stream:</span>
+                    <span class="metadata-value">True</span>
+                </div>
+                <div class="metadata-item">
+                    <span class="metadata-label">Top P:</span>
+                    <span class="metadata-value">1.0</span>
+                </div>
+                <div class="metadata-item">
+                    <span class="metadata-label">Response Format:</span>
+                    <span class="metadata-value">text</span>
+                </div>
+                <div class="metadata-item">
+                    <span class="metadata-label">Frequency Penalty:</span>
+                    <span class="metadata-value">0.0</span>
+                </div>
+                <div class="metadata-item">
+                    <span class="metadata-label">Presence Penalty:</span>
+                    <span class="metadata-value">0.0</span>
+                </div>
+                <div class="metadata-item">
+                    <span class="metadata-label">Color Output:</span>
+                    <span class="metadata-value">True</span>
+                </div>
+                <div class="metadata-item">
+                    <span class="metadata-label">Auto Save:</span>
+                    <span class="metadata-value">True</span>
+                </div>
+                <div class="metadata-item">
+                    <span class="metadata-label">Backup Retention Days:</span>
+                    <span class="metadata-value">30</span>
+                </div>
+                <div class="metadata-item">
+                    <span class="metadata-label">Max File Size Mb:</span>
+                    <span class="metadata-value">2</span>
+                </div>
+                <div class="metadata-item">
+                    <span class="metadata-label">Allowed File Types:</span>
+                    <span class="metadata-value">['text', 'code', 'config', 'data', 'markup']</span>
+                </div>
+                <div class="metadata-item">
+                    <span class="metadata-label">Default Export Format:</span>
+                    <span class="metadata-value">html</span>
+                </div>
+                <div class="metadata-item">
+                    <span class="metadata-label">Include Metadata In Exports:</span>
+                    <span class="metadata-value">True</span>
+                </div>
+                <div class="metadata-item">
+                    <span class="metadata-label">Log Level:</span>
+                    <span class="metadata-value">INFO</span>
+                </div>
+                <div class="metadata-item">
+                    <span class="metadata-label">Log To File:</span>
+                    <span class="metadata-value">True</span>
+                </div>
+                <div class="metadata-item">
+                    <span class="metadata-label">Log Api Calls:</span>
+                    <span class="metadata-value">True</span>
+                </div>
+                <div class="metadata-item">
+                    <span class="metadata-label">Request Timeout:</span>
+                    <span class="metadata-value">300</span>
+                </div>
+                <div class="metadata-item">
+                    <span class="metadata-label">Max Retries:</span>
+                    <span class="metadata-value">3</span>
+                </div>
+                <div class="metadata-item">
+                    <span class="metadata-label">Retry Delay:</span>
+                    <span class="metadata-value">1.0</span>
+                </div>
+                <div class="metadata-item">
+                    <span class="metadata-label">Config Version:</span>
+                    <span class="metadata-value">1.0</span>
+                </div>
+            </div>
+        </div>
+        <div class="footer">
+            Generated by Claude Chat Agent • Agent ID: test2 • 2025-08-29 06:31:23
+        </div>
+    </div>
+</body>
+</html>

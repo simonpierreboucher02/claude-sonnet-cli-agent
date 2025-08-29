@@ -1,0 +1,14 @@
+2025-08-29 06:30:45,866 - UnifiedClaudeAgent_test2 - INFO - API key saved for user (length: 108)
+2025-08-29 06:30:45,866 - UnifiedClaudeAgent_test2 - INFO - Initialized Unified Claude Agent: test2 with model: claude-sonnet-4-20250514
+2025-08-29 06:30:54,354 - UnifiedClaudeAgent_test2 - INFO - Making API call to https://api.anthropic.com/v1/messages
+2025-08-29 06:30:54,355 - UnifiedClaudeAgent_test2 - INFO - Payload structure: {
+  "model": "claude-sonnet-4-20250514",
+  "max_tokens": 64000,
+  "temperature": 1.0,
+  "messages": "[2 messages]",
+  "system": "You are a helpful AI assistant.",
+  "stream": true
+}
+2025-08-29 06:30:54,355 - UnifiedClaudeAgent_test2 - INFO - Using timeout of 300s for Claude Sonnet 4
+2025-08-29 06:30:54,355 - UnifiedClaudeAgent_test2 - INFO - Making API request (attempt 1/3) with 300s timeout...
+2025-08-29 06:30:55,666 - UnifiedClaudeAgent_test2 - INFO - API request successful
